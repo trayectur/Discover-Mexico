@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convivio Cultural — CDMX y sus alrededores</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+  :root{
+    --rosa:#E4007C;
+    --turquesa:#00A99D;
+    --amarillo:#F5A623;
+    --crema:#FFF8EE;
+    --tinta:#2B1B3D;
+    --tinta-suave:#5B4B6B;
+    --oro:#D4A017;
+    --blanco:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Nunito',sans-serif;
+    background:var(--crema);
+    color:var(--tinta);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{ font-family:'Baloo 2',cursive; }
+  .app{ max-width:480px; margin:0 auto; min-height:100vh; background:var(--blanco); box-shadow:0 0 40px rgba(0,0,0,0.06); position:relative; overflow-x:hidden; }
+
+  /* ---------- PAPEL PICADO BANNER ---------- */
+  .picado-wrap{ background:var(--tinta); padding:14px 0 0; overflow:hidden; }
+  .picado-string{ display:flex; justify-content:center; gap:0; padding-top:6px; }
+  .flag{
+    width:13.5%;
+    aspect-ratio: 1/0.95;
+    position:relative;
+    clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+    margin:0 -1px;
+  }
+  .flag::before{
+    content:"";
+    position:absolute; inset:10% 16% 32% 16%;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.55) 0 8%, transparent 9%),
+                       radial-gradient(circle, rgba(255,255,255,0.55) 0 8%, transparent 9%),
+                       radial-gradient(circle, rgba(255,255,255,0.55) 0 8%, transparent 9%);
+    background-size: 33% 50%, 33% 50%, 33% 50%;
+    background-position: 0 0, 50% 0, 100% 0;
+    background-repeat:no-repeat;
+  }
+  .flag:nth-child(6n+1){background:var(--rosa);}
+  .flag:nth-child(6n+2){background:var(--amarillo);}
+  .flag:nth-child(6n+3){background:var(--turquesa);}
+  .flag:nth-child(6n+4){background:var(--blanco);}
+  .flag:nth-child(6n+5){background:var(--amarillo);}
+  .flag:nth-child(6n+0){background:var(--rosa);}
+  .picado-line{height:2px; background:repeating-linear-gradient(90deg, var(--crema) 0 6px, transparent 6px 10px); margin-top:-2px;}
+
+  /* ---------- HERO ---------- */
+  .hero{ background:var(--tinta); color:var(--blanco); padding:28px 24px 34px; text-align:center; position:relative; }
+  .hero .eyebrow{ font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--amarillo); font-weight:800; margin-bottom:8px; }
+  .hero h1{ font-size:30px; line-height:1.15; font-weight:800; }
+  .hero h1 .c1{color:var(--rosa);}
+  .hero h1 .c2{color:var(--amarillo);}
+  .hero h1 .c3{color:var(--turquesa);}
+  .hero p.sub{ margin-top:10px; font-size:14.5px; color:#E9DEF2; line-height:1.5; }
+  .logo-row{ display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:14px; opacity:.9; }
+  .logo-row .plane{ font-size:18px; }
+  .logo-row .brand{ font-family:'Baloo 2',cursive; font-weight:700; font-size:15px; letter-spacing:.06em; }
+  .logo-row .brand .b1{color:var(--turquesa);} .logo-row .brand .b2{color:var(--amarillo);}
+
+  /* decorative talavera dots divider */
+  .talavera-divider{ display:flex; justify-content:center; gap:10px; padding:16px 0; }
+  .talavera-divider span{ width:9px; height:9px; border-radius:50%; }
+  .talavera-divider span:nth-child(3n+1){background:var(--rosa);}
+  .talavera-divider span:nth-child(3n+2){background:var(--amarillo);}
+  .talavera-divider span:nth-child(3n+3){background:var(--turquesa);}
+
+  /* ---------- SECTIONS ---------- */
+  .section{ padding:26px 24px; }
+  .section h2{ font-size:21px; color:var(--tinta); margin-bottom:14px; }
+  .section h2 .accent{ color:var(--rosa); }
+
+  .feature-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .feature-card{
+    background:var(--crema);
+    border-radius:16px;
+    padding:16px 12px;
+    text-align:center;
+    border:2px solid transparent;
+  }
+  .feature-card:nth-child(1){border-color:rgba(228,0,124,.25);}
+  .feature-card:nth-child(2){border-color:rgba(0,169,157,.3);}
+  .feature-card:nth-child(3){border-color:rgba(245,166,35,.35);}
+  .feature-card:nth-child(4){border-color:rgba(228,0,124,.25);}
+  .feature-card .emoji{ font-size:28px; display:block; margin-bottom:6px; }
+  .feature-card .label{ font-weight:800; font-size:13.5px; color:var(--tinta); display:block; margin-bottom:2px; }
+  .feature-card .desc{ font-size:11.5px; color:var(--tinta-suave); line-height:1.4; }
+
+  /* itinerary strip */
+  .stops{ display:flex; gap:10px; overflow-x:auto; padding:4px 2px 10px; scrollbar-width:none; }
+  .stops::-webkit-scrollbar{display:none;}
+  .stop-chip{
+    flex:0 0 auto;
+    background:var(--blanco);
+    border:1.5px solid #EFE0D8;
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--tinta);
+    white-space:nowrap;
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* ---------- FORM ---------- */
+  .card{ background:var(--crema); border-radius:20px; padding:22px; }
+  .form-label{ display:block; font-size:12.5px; font-weight:800; color:var(--tinta); margin:14px 0 6px; }
+  .form-input{
+    width:100%; padding:13px 14px; border-radius:12px; border:2px solid #EADFCF;
+    font-size:15px; font-family:'Nunito',sans-serif; background:var(--blanco); color:var(--tinta);
+  }
+  .form-input:focus{ outline:none; border-color:var(--turquesa); }
+  .btn{
+    width:100%; border:none; border-radius:14px; padding:15px; font-size:16px; font-weight:800;
+    font-family:'Baloo 2',cursive; cursor:pointer; margin-top:18px; color:var(--blanco);
+    background:linear-gradient(135deg, var(--rosa), #C4006A);
+    box-shadow:0 8px 18px rgba(228,0,124,.28);
+  }
+  .btn:active{ transform:translateY(1px); }
+  .btn.alt{ background:linear-gradient(135deg, var(--turquesa), #00867C); box-shadow:0 8px 18px rgba(0,169,157,.28); }
+  .btn.gold{ background:linear-gradient(135deg, var(--oro), #B8860B); box-shadow:0 8px 18px rgba(212,160,23,.35); }
+  .small-note{ font-size:11px; color:var(--tinta-suave); margin-top:10px; line-height:1.5; text-align:center; }
+
+  /* ---------- QUIZ ---------- */
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+  .quiz-progress{ display:flex; gap:5px; margin-bottom:16px; }
+  .quiz-progress .dot{ flex:1; height:5px; border-radius:3px; background:#EFE0D8; }
+  .quiz-progress .dot.done{ background:var(--turquesa); }
+  .quiz-progress .dot.current{ background:var(--amarillo); }
+  .q-emoji{ font-size:34px; text-align:center; margin-bottom:6px; }
+  .q-text{ font-size:17px; font-weight:800; text-align:center; margin-bottom:18px; color:var(--tinta); line-height:1.35; }
+  .option{
+    display:block; width:100%; text-align:left; padding:13px 16px; margin-bottom:10px;
+    border-radius:12px; border:2px solid #EADFCF; background:var(--blanco); font-family:'Nunito',sans-serif;
+    font-size:14.5px; font-weight:700; color:var(--tinta); cursor:pointer;
+  }
+  .option.correct{ border-color:var(--turquesa); background:#E3F6F4; }
+  .option.wrong{ border-color:var(--rosa); background:#FCE3F0; }
+  .score-line{ text-align:center; font-size:13px; color:var(--tinta-suave); margin-bottom:6px; font-weight:700; }
+
+  /* ---------- RESULT ---------- */
+  .result-wrap{ text-align:center; padding:10px 6px; }
+  .ticket{
+    background:linear-gradient(135deg, var(--oro), #F5C542);
+    border-radius:18px; padding:26px 18px; color:var(--tinta); position:relative; margin-bottom:18px;
+    border:3px dashed var(--blanco);
+  }
+  .ticket .emoji{ font-size:44px; }
+  .ticket h3{ font-size:20px; margin:8px 0 4px; }
+  .ticket p{ font-size:13px; font-weight:700; }
+  .consolation{
+    background:var(--crema); border-radius:18px; padding:26px 18px; margin-bottom:18px;
+  }
+  .consolation .emoji{ font-size:40px; }
+  .consolation h3{ font-size:19px; margin:8px 0 4px; color:var(--tinta); }
+  .consolation p{ font-size:13.5px; color:var(--tinta-suave); }
+
+  .footer-note{ text-align:center; font-size:11px; color:#B8A8C4; padding:20px 24px 30px; line-height:1.6; }
+  .footer-note #admin-link{ color:#B8A8C4; }
+
+  .hidden{ display:none !important; }
+
+  .hero{ position:relative; }
+  .lang-btn{
+    position:absolute; top:14px; right:16px;
+    background:rgba(255,255,255,0.15); color:var(--blanco);
+    border:1.5px solid rgba(255,255,255,0.4); border-radius:999px;
+    font-family:'Nunito',sans-serif; font-weight:800; font-size:11.5px;
+    padding:6px 12px; cursor:pointer;
+  }
+  .tagline{ font-family:'Baloo 2',cursive; font-size:13px; color:var(--amarillo); margin-top:6px; letter-spacing:.02em; }
+
+  .countdown{ display:flex; justify-content:center; gap:8px; margin-top:18px; }
+  .countdown .box{ background:rgba(255,255,255,0.12); border-radius:12px; padding:8px 10px; min-width:52px; text-align:center; }
+  .countdown .box .num{ font-family:'Baloo 2',cursive; font-size:19px; font-weight:800; color:var(--amarillo); line-height:1; }
+  .countdown .box .lbl{ font-size:9px; text-transform:uppercase; letter-spacing:.06em; color:#E9DEF2; margin-top:2px; }
+
+  .event-meta{ display:flex; justify-content:center; gap:16px; margin-top:16px; font-size:12.5px; font-weight:700; color:#F0E6F7; }
+
+  .spots-banner{
+    background:var(--rosa); color:var(--blanco); text-align:center; font-weight:800; font-size:12.5px;
+    padding:9px 12px; letter-spacing:.01em;
+  }
+
+  .weather-card{
+    display:flex; align-items:center; gap:12px; background:var(--blanco); border:2px solid #EFE0D8;
+    border-radius:16px; padding:14px 16px; margin-top:16px;
+  }
+  .weather-card .w-emoji{ font-size:30px; }
+  .weather-card .w-text{ font-size:12px; color:var(--tinta-suave); line-height:1.45; }
+  .weather-card .w-title{ font-weight:800; font-size:12.5px; color:var(--tinta); display:block; margin-bottom:2px; }
+
+  .rules-box{
+    background:#FBF0E4; border-left:4px solid var(--amarillo); border-radius:10px;
+    padding:12px 14px; margin-top:16px; font-size:11.5px; color:var(--tinta-suave); line-height:1.6;
+  }
+  .rules-box b{ color:var(--tinta); }
+
+  .reg-choice-title{ font-size:14px; font-weight:800; color:var(--tinta); text-align:center; margin:16px 0 10px; }
+  .reg-buttons{ display:flex; gap:10px; }
+  .reg-buttons .btn{ margin-top:0; font-size:13.5px; padding:13px 8px; }
+
+  .capture-box{ text-align:center; margin:16px 0 6px; }
+  .capture-box .cam{ font-size:30px; display:inline-block; animation: pulse 1.6s ease-in-out infinite; }
+  .capture-box p{ font-family:'Baloo 2',cursive; font-weight:700; font-size:15px; color:var(--tinta); margin-top:4px; }
+  @keyframes pulse{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.12);} }
+
+  .or-divider{ display:flex; align-items:center; gap:10px; margin:14px 0; }
+  .or-divider .line{ flex:1; height:1px; background:#EADFCF; }
+  .or-divider span{ font-size:11.5px; font-weight:800; color:var(--tinta-suave); text-transform:uppercase; }
+
+  .quiz-note{
+    background:#FBF0E4; border-left:4px solid var(--oro); border-radius:10px;
+    padding:12px 14px; margin-top:18px; font-size:12.5px; color:var(--tinta-suave); line-height:1.6;
+  }
+  .quiz-note b{ color:var(--tinta); }
+
+  .cooldown-msg{
+    background:#FCE3F0; border-left:4px solid var(--rosa); border-radius:10px;
+    padding:12px 14px; margin-top:14px; font-size:12.5px; color:var(--tinta); line-height:1.6; display:none;
+  }
+
+  .btn:disabled{ opacity:.6; cursor:not-allowed; }
+
+  .maletin-wrap{ text-align:center; padding:22px 6px; }
+  .maletin{ font-size:80px; display:inline-block; cursor:pointer; animation: pulse 1.6s ease-in-out infinite; user-select:none; }
+  .maletin.shaking{ animation: shake .15s ease-in-out infinite; }
+  @keyframes shake{ 0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(4deg);} }
+  .maletin-hint{ font-family:'Baloo 2',cursive; font-weight:700; font-size:16px; color:var(--tinta); margin-top:10px; }
+
+  #confetti-canvas{ position:fixed; inset:0; pointer-events:none; z-index:999; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- PAPEL PICADO -->
+  <div class="picado-wrap">
+    <div class="picado-string">
+      <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+      <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+      <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+      <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+    </div>
+    <div class="picado-line"></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-row"><span class="plane">✈️</span><span class="brand"><span class="b1">TRAYEC</span><span class="b2">TUR</span></span></div>
+    <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">English</button>
+    <div class="eyebrow lang-es">Te invitamos a nuestro convivio</div>
+    <div class="eyebrow lang-en hidden">You're invited to our social event</div>
+    <h1 class="lang-es">Charla <span class="c1">Cultural</span><br><span class="c2">CDMX</span> y sus <span class="c3">alrededores</span></h1>
+    <h1 class="lang-en hidden"><span class="c1">Cultural</span> Talk<br><span class="c2">Mexico City</span> & <span class="c3">Surroundings</span></h1>
+    <p class="tagline lang-es">México como nunca lo has visto</p>
+    <p class="tagline lang-en hidden">Mexico like you have never seen it</p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <div class="event-meta">
+      <span>📅 <span class="lang-es">31 de julio</span><span class="lang-en hidden">July 31</span></span>
+      <span>📍 Central Library</span>
+    </div>
+  </div>
+
+  <div class="spots-banner">
+    <span class="lang-es">🎟️ Cupo limitado — no te quedes sin tu lugar</span>
+    <span class="lang-en hidden">🎟️ Limited spots — don't miss your seat</span>
+  </div>
+
+  <div class="talavera-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <!-- QUE HABRA -->
+  <div class="section" id="screen-intro">
+    <h2><span class="lang-es">¿Qué <span class="accent">habrá</span> en el evento?</span><span class="lang-en hidden">What to <span class="accent">expect</span>?</span></h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="emoji">🎙️</span>
+        <span class="label lang-es">Charla cultural</span>
+        <span class="label lang-en hidden">Cultural talk</span>
+        <span class="desc lang-es">Historia y arquitectura de CDMX y alrededores</span>
+        <span class="desc lang-en hidden">History & architecture of Mexico City & surroundings</span>
+      </div>
+      <div class="feature-card">
+        <span class="emoji">☕</span>
+        <span class="label lang-es">Coffee break</span>
+        <span class="label lang-en hidden">Coffee break</span>
+        <span class="desc lang-es">Para convivir con calma</span>
+        <span class="desc lang-en hidden">Relax and mingle</span>
+      </div>
+      <div class="feature-card">
+        <span class="emoji">🎉</span>
+        <span class="label lang-es">Juegos y regalos</span>
+        <span class="label lang-en hidden">Games & gifts</span>
+        <span class="desc lang-es">Dinámicas para todos</span>
+        <span class="desc lang-en hidden">Fun for everyone</span>
+      </div>
+      <div class="feature-card">
+        <span class="emoji">🎟️</span>
+        <span class="label lang-es">Quiz sorpresa</span>
+        <span class="label lang-en hidden">Surprise quiz</span>
+        <span class="desc lang-es">Consigue tu boleto dorado</span>
+        <span class="desc lang-en hidden">Earn your golden ticket</span>
+      </div>
+    </div>
+
+    <div class="weather-card">
+      <span class="w-emoji">🌤️</span>
+      <span class="w-text">
+        <span class="w-title lang-es">Ojímetro del clima ese día</span>
+        <span class="w-title lang-en hidden">Weather guesstimate that day</span>
+        <span class="lang-es">Cálido durante el día, fresco por la noche. Temporada de lluvias — trae un paraguas ligero por si acaso.</span>
+        <span class="lang-en hidden">Warm during the day, cool at night. Rainy season — bring a light umbrella just in case.</span>
+      </span>
+    </div>
+
+    <h2 style="margin-top:24px;"><span class="lang-es">Lugares de los que <span class="accent">hablaremos</span></span><span class="lang-en hidden">Places we'll <span class="accent">talk about</span></span></h2>
+    <div class="stops">
+      <div class="stop-chip">🌄 Teotihuacán</div>
+      <div class="stop-chip">🕯️ <span class="lang-es">Basílica de Guadalupe</span><span class="lang-en hidden">Basilica of Guadalupe</span></div>
+      <div class="stop-chip">🏛️ Puebla</div>
+      <div class="stop-chip">⛪ Cholula</div>
+      <div class="stop-chip">🛶 Xochimilco</div>
+      <div class="stop-chip">🗿 <span class="lang-es">Museo de Antropología</span><span class="lang-en hidden">Anthropology Museum</span></div>
+    </div>
+
+    <div class="card" style="margin-top:22px;">
+      <h2 style="margin-bottom:4px;"><span class="lang-es">Regístrate y <span class="accent">juega</span></span><span class="lang-en hidden">Register and <span class="accent">play</span></span></h2>
+      <p style="font-size:12.5px;color:var(--tinta-suave);" class="lang-es">Completa tus datos para desbloquear el quiz cultural.</p>
+      <p style="font-size:12.5px;color:var(--tinta-suave);" class="lang-en hidden">Fill in your info to unlock the cultural quiz.</p>
+
+      <label class="form-label lang-es">Tu nombre</label>
+      <label class="form-label lang-en hidden">Your name</label>
+      <input class="form-input" type="text" id="input-nombre" placeholder="Ej. María González">
+
+      <label class="form-label lang-es">Tu email <span style="color:var(--rosa);">*</span></label>
+      <label class="form-label lang-en hidden">Your email <span style="color:var(--rosa);">*</span></label>
+      <input class="form-input" type="email" id="input-email" placeholder="correo@ejemplo.com">
+
+      <label class="form-label lang-es">Número de WhatsApp <span style="font-weight:400;color:var(--tinta-suave);">(opcional)</span></label>
+      <label class="form-label lang-en hidden">WhatsApp number <span style="font-weight:400;color:var(--tinta-suave);">(optional)</span></label>
+      <input class="form-input" type="tel" id="input-whatsapp" placeholder="Ej. 5512345678">
+
+      <p id="form-error" style="color:var(--rosa); font-size:11.5px; margin-top:8px; display:none;">
+        <span class="lang-es">Ingresa tu nombre y un email válido para comenzar.</span>
+        <span class="lang-en hidden">Enter your name and a valid email to start.</span>
+      </p>
+
+      <div class="quiz-note">
+        <span class="lang-es"><b>Necesario para iniciar:</b> responde el quiz de 7 preguntas. Acertando 5 o más, obtienes tu <b>boleto dorado</b> para la gran rifa final de la reunión.</span>
+        <span class="lang-en hidden"><b>Required to start:</b> answer the 7-question quiz. Getting 5 or more right earns you your <b>golden ticket</b> for the event's final raffle.</span>
+      </div>
+
+      <div id="cooldown-msg" class="cooldown-msg"></div>
+
+      <button class="btn" id="btn-comenzar" onclick="confirmarAsistencia()">
+        <span class="lang-es">COMENZAR QUIZZ</span>
+        <span class="lang-en hidden">START QUIZ</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section screen" id="screen-quiz">
+    <div class="quiz-progress" id="quiz-progress"></div>
+    <div class="score-line" id="score-line"></div>
+    <div class="q-emoji" id="q-emoji"></div>
+    <div class="q-text" id="q-text"></div>
+    <div id="q-options"></div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="section screen" id="screen-result">
+    <div class="result-wrap" id="result-wrap"></div>
+  </div>
+
+  <div class="footer-note">
+    <span class="lang-es">TRAYECTUR · Convivio cultural CDMX y alrededores<br>Cupo limitado · Un boleto dorado por asistente</span>
+    <span class="lang-en hidden">TRAYECTUR · Cultural social — Mexico City & surroundings<br>Limited spots · One golden ticket per attendee</span>
+    <br><span id="admin-link" onclick="unlockAdmin()" style="cursor:pointer;">Trayectur</span>
+  </div>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+const questions = [
+  { emoji:"🌄",
+    text:{es:"¿Cuál es el nombre de la pirámide más grande de Teotihuacán?", en:"What is the name of the largest pyramid in Teotihuacán?"},
+    options:{es:["Pirámide del Sol","Pirámide de la Luna","Templo de Quetzalcóatl","La Ciudadela"],
+             en:["Pyramid of the Sun","Pyramid of the Moon","Temple of Quetzalcóatl","The Citadel"]}, correct:0 },
+  { emoji:"🕯️",
+    text:{es:"¿Qué imagen religiosa se venera en la Basílica de Guadalupe?", en:"Which religious image is venerated at the Basilica of Guadalupe?"},
+    options:{es:["La Virgen de Guadalupe","El Cristo Negro","San Judas Tadeo","La Santa Muerte"],
+             en:["Our Lady of Guadalupe","The Black Christ","Saint Jude","Santa Muerte"]}, correct:0 },
+  { emoji:"🏛️",
+    text:{es:"¿Con qué nombre se conoce a la cerámica artesanal típica de Puebla?", en:"What is the traditional handcrafted pottery of Puebla called?"},
+    options:{es:["Talavera","Barro negro","Alebrije","Rebozo"], en:["Talavera","Black clay","Alebrije","Rebozo"]}, correct:0 },
+  { emoji:"⛪",
+    text:{es:"La Gran Pirámide de Cholula es reconocida por ser, en volumen, la más _____ del mundo.", en:"The Great Pyramid of Cholula is recognized as the world's largest by _____."},
+    options:{es:["ancha (volumen)","alta","antigua","decorada"], en:["volume","height","age","decoration"]}, correct:0 },
+  { emoji:"🛶",
+    text:{es:"¿Cómo se llaman las embarcaciones tradicionales de Xochimilco?", en:"What are the traditional boats of Xochimilco called?"},
+    options:{es:["Trajineras","Piraguas","Canoas","Chalupas"], en:["Trajineras","Piraguas","Canoes","Chalupas"]}, correct:0 },
+  { emoji:"🗿",
+    text:{es:"¿Cuál es la pieza más famosa del Museo Nacional de Antropología?", en:"What is the most famous piece at the National Museum of Anthropology?"},
+    options:{es:["Piedra del Sol (Calendario Azteca)","Chac Mool","Coatlicue","Penacho de Moctezuma"],
+             en:["Sun Stone (Aztec Calendar)","Chac Mool","Coatlicue","Moctezuma's Headdress"]}, correct:0 },
+  { emoji:"🌮",
+    text:{es:"¿En qué año fue fundada Tenochtitlan, sobre la que se construyó la Ciudad de México?", en:"In what year was Tenochtitlan founded, the site on which Mexico City was built?"},
+    options:{es:["1325","1521","1810","1910"], en:["1325","1521","1810","1910"]}, correct:0 },
+];
+
+let currentQ = 0, score = 0, answered = false;
+let userName = '', userContact = '', userTipo = '', userWhatsapp = '';
+let currentLang = (navigator.language||'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+
+const WA_NUMBER = "526141847425";
+const ORG_EMAIL = "info@trayectur.com";
+const EVENT_DATE = new Date("2026-07-31T09:00:00");
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFId00CBLCGRoNu0UNwDw7D0RLDMUHtVtPCgosy8M_yz9kxoQRdwd1ztyx39tSPwgX/exec";
+
+// ---- ACCESO DE ADMINISTRADOR (para pruebas ilimitadas del creador) ----
+const ADMIN_PASSWORD = "Trayectur2026$CDMX"; // cámbiala aquí si quieres otra
+let isAdmin = (localStorage.getItem('trayectur_admin') === '1');
+
+function unlockAdmin(){
+  if(isAdmin){
+    alert(currentLang === 'es' ? 'Ya tienes acceso ilimitado activado en este dispositivo.' : 'Unlimited access is already active on this device.');
+    return;
+  }
+  const pass = prompt(currentLang === 'es' ? 'Contraseña de administrador:' : 'Admin password:');
+  if(pass === ADMIN_PASSWORD){
+    isAdmin = true;
+    localStorage.setItem('trayectur_admin', '1');
+    alert(currentLang === 'es' ? '✅ Acceso ilimitado activado. El bloqueo de 4 horas ya no te aplica.' : '✅ Unlimited access activated. The 4-hour cooldown no longer applies to you.');
+  } else if(pass !== null){
+    alert(currentLang === 'es' ? 'Contraseña incorrecta.' : 'Incorrect password.');
+  }
+}
+
+function isValidEmail(email){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email); }
+function isValidWhatsapp(num){ return /^[0-9]{8,15}$/.test(num.replace(/[\s\-\+\(\)]/g,'')); }
+
+async function checkCooldown(contact){
+  try{
+    const res = await fetch(`${APPS_SCRIPT_URL}?action=check&contact=${encodeURIComponent(contact)}`);
+    return await res.json();
+  } catch(e){
+    console.warn('No se pudo verificar el cupón previo, se permite continuar.', e);
+    return { blocked:false };
+  }
+}
+
+async function submitResult(data){
+  try{
+    const body = new URLSearchParams(data);
+    await fetch(APPS_SCRIPT_URL, { method:'POST', body });
+  } catch(e){
+    console.warn('No se pudo registrar el resultado en la hoja.', e);
+  }
+}
+
+function toggleLang(){
+  currentLang = currentLang === 'es' ? 'en' : 'es';
+  document.getElementById('lang-toggle').textContent = currentLang === 'es' ? 'English' : 'Español';
+  document.querySelectorAll('.lang-es').forEach(el => el.classList.toggle('hidden', currentLang !== 'es'));
+  document.querySelectorAll('.lang-en').forEach(el => el.classList.toggle('hidden', currentLang !== 'en'));
+  if(document.getElementById('screen-quiz').classList.contains('active')) renderQuestion();
+  if(document.getElementById('screen-result').classList.contains('active')) showResult();
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen, #screen-intro').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+async function confirmarAsistencia(){
+  userName = document.getElementById('input-nombre').value.trim();
+  const emailVal = document.getElementById('input-email').value.trim();
+  const whatsappVal = document.getElementById('input-whatsapp').value.trim();
+  const errorEl = document.getElementById('form-error');
+  const cooldownEl = document.getElementById('cooldown-msg');
+  const btn = document.getElementById('btn-comenzar');
+  cooldownEl.style.display = 'none';
+
+  if(!userName || !isValidEmail(emailVal)){
+    errorEl.style.display = 'block';
+    return;
+  }
+  errorEl.style.display = 'none';
+
+  userContact = emailVal;
+  userWhatsapp = (whatsappVal && isValidWhatsapp(whatsappVal)) ? whatsappVal.replace(/[\s\-\+\(\)]/g,'') : '';
+  userTipo = userWhatsapp ? 'email+whatsapp' : 'email';
+
+  btn.disabled = true;
+  btn.textContent = currentLang === 'es' ? 'Verificando…' : 'Checking…';
+
+  const status = isAdmin ? { blocked:false } : await checkCooldown(userContact);
+
+  if(status.blocked){
+    const mins = status.remainingMinutes || 0;
+    const h = Math.floor(mins/60), m = mins%60;
+    cooldownEl.textContent = currentLang === 'es'
+      ? `Ya jugaste hace poco. Puedes volver a intentar en ${h}h ${m}min.`
+      : `You already played recently. You can try again in ${h}h ${m}min.`;
+    cooldownEl.style.display = 'block';
+    btn.disabled = false;
+    btn.innerHTML = currentLang === 'es' ? '<span>COMENZAR QUIZZ</span>' : '<span>START QUIZ</span>';
+    return;
+  }
+
+  document.getElementById('screen-intro').style.display = 'none';
+  document.getElementById('screen-quiz').classList.add('active');
+  window.scrollTo(0,0);
+  currentQ = 0; score = 0; questionOrders = {};
+  renderQuestion();
+}
+
+function renderProgress(){
+  const wrap = document.getElementById('quiz-progress');
+  wrap.innerHTML = '';
+  questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i < currentQ ? ' done' : i === currentQ ? ' current' : '');
+    wrap.appendChild(d);
+  });
+}
+
+let questionOrders = {}; // guarda el orden mezclado por pregunta, para que no cambie si se alterna idioma
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderQuestion(){
+  answered = false;
+  const q = questions[currentQ];
+  document.getElementById('score-line').textContent = currentLang === 'es'
+    ? `Aciertos: ${score} / ${questions.length}` : `Correct: ${score} / ${questions.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-text').textContent = q.text[currentLang];
+  const optWrap = document.getElementById('q-options');
+  optWrap.innerHTML = '';
+
+  if(!questionOrders[currentQ]){
+    questionOrders[currentQ] = shuffle([0,1,2,3]);
+  }
+  const order = questionOrders[currentQ];
+  const opts = q.options[currentLang];
+
+  order.forEach((originalIndex) => {
+    const b = document.createElement('button');
+    b.className = 'option';
+    b.textContent = opts[originalIndex];
+    b.onclick = () => selectOption(originalIndex);
+    optWrap.appendChild(b);
+  });
+  renderProgress();
+}
+
+function selectOption(originalIndex){
+  if(answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const order = questionOrders[currentQ];
+  const correctDomPos = order.indexOf(q.correct);
+  const chosenDomPos = order.indexOf(originalIndex);
+  const allBtns = document.querySelectorAll('#q-options .option');
+  allBtns.forEach((b, domPos) => {
+    if(domPos === correctDomPos) b.classList.add('correct');
+    if(domPos === chosenDomPos && originalIndex !== q.correct) b.classList.add('wrong');
+    b.onclick = null;
+  });
+  if(originalIndex === q.correct) score++;
+  setTimeout(() => {
+    currentQ++;
+    if(currentQ < questions.length){
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }, 900);
+}
+
+let resultSubmitted = false;
+let ticketRevealed = false;
+
+function showResult(){
+  showScreen('screen-result');
+  const wrap = document.getElementById('result-wrap');
+  const won = score >= 5;
+
+  if(!resultSubmitted){
+    resultSubmitted = true;
+    if(!isAdmin){
+      submitResult({
+        nombre: userName,
+        contact: userContact,
+        tipo: userTipo,
+        puntaje: String(score),
+        gano: won ? 'Si' : 'No'
+      });
+    }
+  }
+
+  if(won){
+    if(ticketRevealed){
+      revealTicket();
+    } else {
+      wrap.innerHTML = `
+        <div class="maletin-wrap">
+          <div class="maletin" id="maletin" onclick="openMaletin()">🧳</div>
+          <p class="maletin-hint" id="maletin-hint">${currentLang === 'es' ? 'Toca el maletín…' : 'Tap the suitcase…'}</p>
+        </div>
+      `;
+    }
+  } else {
+    wrap.innerHTML = currentLang === 'es' ? `
+      <div class="consolation">
+        <div class="emoji">🌟</div>
+        <h3>¡Gracias por participar, ${userName || 'amigo(a)'}!</h3>
+        <p>Obtuviste ${score} de ${questions.length} aciertos. Puedes intentar de nuevo en 4 horas para ganar tu boleto dorado.</p>
+      </div>
+      <p style="font-size:13.5px;color:var(--tinta-suave);line-height:1.6;">
+        De cualquier forma, tu participación ya te da acceso a otros premios y juegos el día del evento. ¡Te esperamos!
+      </p>
+    ` : `
+      <div class="consolation">
+        <div class="emoji">🌟</div>
+        <h3>Thanks for playing, ${userName || 'friend'}!</h3>
+        <p>You got ${score} of ${questions.length} correct. You can try again in 4 hours to win your golden ticket.</p>
+      </div>
+      <p style="font-size:13.5px;color:var(--tinta-suave);line-height:1.6;">
+        Either way, your participation already gives you access to other prizes and games on event day. See you there!
+      </p>
+    `;
+  }
+}
+
+function openMaletin(){
+  const m = document.getElementById('maletin');
+  if(!m || m.dataset.opened) return;
+  m.dataset.opened = 'true';
+  m.classList.add('shaking');
+  document.getElementById('maletin-hint').textContent = currentLang === 'es' ? '¡Abriendo…!' : 'Opening…!';
+  setTimeout(revealTicket, 1600);
+}
+
+function revealTicket(){
+  const alreadyRevealed = ticketRevealed;
+  ticketRevealed = true;
+  const wrap = document.getElementById('result-wrap');
+  wrap.innerHTML = currentLang === 'es' ? `
+    <div class="ticket">
+      <div class="emoji">🎟️✨</div>
+      <h3>¡Felicidades! Ganaste tu Boleto Dorado</h3>
+      <p>${score} de ${questions.length} aciertos</p>
+    </div>
+    <p style="font-size:13.5px;color:var(--tinta-suave);line-height:1.6;margin-bottom:10px;">
+      Nuestro sistema ya tiene registrada tu participación en la <b>gran rifa</b> del evento, con descuentos en tu próximo viaje y muchas sorpresas más.
+    </p>
+    <div class="capture-box"><span class="cam">📸</span><p>¡Captúralo!</p></div>
+    <p class="small-note">Recuerda: para participar en la rifa debes asistir al evento.</p>
+    <button class="btn alt" style="margin-top:14px;" onclick="compartirWhatsapp()">📲 Avísanos por WhatsApp</button>
+  ` : `
+    <div class="ticket">
+      <div class="emoji">🎟️✨</div>
+      <h3>Congrats! You won your Golden Ticket</h3>
+      <p>${score} of ${questions.length} correct</p>
+    </div>
+    <p style="font-size:13.5px;color:var(--tinta-suave);line-height:1.6;margin-bottom:10px;">
+      Our system already has your entry registered for the event's <b>main raffle</b>, with discounts on your next trip and more surprises.
+    </p>
+    <div class="capture-box"><span class="cam">📸</span><p>Capture it!</p></div>
+    <p class="small-note">Remember: you must attend the event to participate in the raffle.</p>
+    <button class="btn alt" style="margin-top:14px;" onclick="compartirWhatsapp()">📲 Let us know on WhatsApp</button>
+  `;
+  if(!alreadyRevealed) launchConfetti();
+}
+
+function compartirWhatsapp(){
+  const msg = currentLang === 'es'
+    ? `¡Hola Trayectur! 👋 Soy ${userName}, gané mi boleto dorado en el quiz cultural CDMX y quiero confirmar mi asistencia al evento.`
+    : `Hi Trayectur! 👋 I'm ${userName}, I won my golden ticket in the CDMX cultural quiz and want to confirm my attendance.`;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ---- CONFETTI ----
+function launchConfetti(){
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#E4007C','#00A99D','#F5A623','#D4A017','#FFFFFF'];
+  const pieces = Array.from({length:120}, () => ({
+    x: Math.random()*canvas.width,
+    y: -20 - Math.random()*canvas.height*0.5,
+    w: 6+Math.random()*6,
+    h: 8+Math.random()*8,
+    color: colors[Math.floor(Math.random()*colors.length)],
+    speed: 2+Math.random()*3,
+    drift: (Math.random()-0.5)*2,
+    rot: Math.random()*360,
+    rotSpeed: (Math.random()-0.5)*10
+  }));
+  let frame = 0;
+  function animate(){
+    frame++;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      p.y += p.speed; p.x += p.drift; p.rot += p.rotSpeed;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    if(frame < 220){
+      requestAnimationFrame(animate);
+    } else {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+  }
+  animate();
+}
+
+// ---- COUNTDOWN ----
+function renderCountdown(){
+  const box = document.getElementById('countdown');
+  const now = new Date();
+  const diff = EVENT_DATE - now;
+  if(diff <= 0){ box.innerHTML = ''; return; }
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const labels = currentLang === 'es' ? ['días','hrs','min'] : ['days','hrs','min'];
+  box.innerHTML = `
+    <div class="box"><div class="num">${days}</div><div class="lbl">${labels[0]}</div></div>
+    <div class="box"><div class="num">${hours}</div><div class="lbl">${labels[1]}</div></div>
+    <div class="box"><div class="num">${mins}</div><div class="lbl">${labels[2]}</div></div>
+  `;
+}
+renderCountdown();
+setInterval(renderCountdown, 60000);
+</script>
+</body>
+</html>
